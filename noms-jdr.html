@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noms de Personnages JDR : Générateur par Race, Genre et Classe</title>
+<meta name="description" content="Générez des noms de personnages de jeu de rôle : elfes, elfes noirs, nains, humains, orcs, gnomes, dragonides et halfelins, par genre et par classe. Gratuit et sans inscription.">
+<link rel="canonical" href="https://gaffari6.github.io/generateur-pseudo/noms-jdr.html">
+<meta property="og:title" content="Générateur de Noms de Personnages JDR — PseudoLab.fr">
+<meta property="og:description" content="Des noms de héros fantasy crédibles, générés par race, genre et classe.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .results-list{display:flex;flex-direction:column;gap:10px;margin-top:16px;max-height:520px;overflow-y:auto}
+  .name-card{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fff;
+    display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+  .name-value{font-weight:700;font-size:1.03rem;color:var(--primary-dark);word-break:break-word}
+  .btn.mini{width:auto;padding:7px 14px;font-size:.85rem;border-radius:8px;flex-shrink:0}
+  .count-hint{font-size:.83rem;color:var(--muted);margin-top:8px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🎮</span> PseudoLab.fr</a>
+    <nav class="main">
+      <a href="index.html">Générateur</a>
+      <a href="noms-jdr.html">Noms JDR</a>
+      <a href="generateur-guildes.html">Guildes &amp; équipes</a>
+      <a href="formateur-pseudo.html">Formateur de pseudo</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Noms de personnages JDR</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Générateur de <em>Noms de Personnages JDR</em></h1>
+    <p class="lead">Huit races, trois genres, sept classes : composez un nom de héros (ou de anti-héros) crédible pour votre prochaine campagne de jeu de rôle.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- FORMULAIRE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre personnage</h2>
+
+        <div class="field">
+          <label for="race">1. Race</label>
+          <select id="race">
+            <option value="elfe">Elfe</option>
+            <option value="elfe-noir">Elfe noir</option>
+            <option value="nain">Nain</option>
+            <option value="humain">Humain</option>
+            <option value="orc">Orc</option>
+            <option value="gnome">Gnome</option>
+            <option value="dragonide">Dragonide</option>
+            <option value="halfelin">Halfelin</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="genre">2. Genre</label>
+          <select id="genre">
+            <option value="m">Masculin</option>
+            <option value="f">Féminin</option>
+            <option value="n">Non précisé</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="classe">3. Classe</label>
+          <select id="classe">
+            <option value="guerrier">Guerrier</option>
+            <option value="mage">Mage</option>
+            <option value="voleur">Voleur</option>
+            <option value="pretre">Prêtre</option>
+            <option value="rodeur">Rôdeur</option>
+            <option value="barde">Barde</option>
+            <option value="paladin">Paladin</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="nb">4. Nombre de noms</label>
+          <select id="nb">
+            <option value="5">5 noms</option>
+            <option value="6" selected>6 noms</option>
+            <option value="7">7 noms</option>
+            <option value="8">8 noms</option>
+            <option value="9">9 noms</option>
+            <option value="10">10 noms</option>
+          </select>
+          <p class="hint">Génère de 5 à 10 propositions uniques.</p>
+        </div>
+
+        <button class="btn" id="gen" type="button">🎲 Générer les noms →</button>
+        <p class="count-hint" id="status">Prêt à générer.</p>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" id="result">
+          <p class="placeholder" id="placeholder">Vos noms s'afficheront ici 👇<br>Choisissez race, genre et classe, puis cliquez sur « Générer ».</p>
+          <div id="resultBody" style="display:none;text-align:left">
+            <div class="results-list" id="list"></div>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Chaque nom combine prénom, nom de famille et épithète de classe — cliquez sur « Copier » pour le garder.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Comment sont construits ces noms de personnages ?</h2>
+      <p>Chaque race possède son propre <strong>répertoire de syllabes racines</strong> et ses <strong>terminaisons genrées</strong> : les elfes privilégient les sonorités liquides (-iel, -wyn), les nains les consonnes lourdes (-din, -gard), les orcs les voyelles gutturales (-gash, -tusk), les halfelins les diminutifs familiers (-by, -foot). Le générateur assemble aléatoirement une racine et une terminaison, puis ajoute un <strong>nom de famille</strong> construit sur la même base phonétique pour rester cohérent.</p>
+      <p>La <strong>classe</strong> intervient par une épithète portée après le nom : « Aelthion Sylvandir — le Mage », « Grok Tuskfang — le Guerrier ». Elle vous donne immédiatement une piste de rôle à jouer, et rend chaque proposition facile à raconter autour de la table.</p>
+      <div class="notice">
+        💡 <strong>Astuce :</strong> générez deux fois avec des races différentes pour comparer le « grain » des noms, puis recopiez vos coups de cœur dans votre fiche de personnage. Les noms restent dans votre navigateur : rien n'est envoyé ni enregistré.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>PseudoLab.fr est un outil 100 % gratuit et indépendant pour créer des pseudos de jeu. Aucune donnée n'est enregistrée : tout se génère dans votre navigateur, vos pseudos ne quittent jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Générateur de pseudos</a>
+      <a href="noms-jdr.html">Noms de personnages JDR</a>
+      <a href="generateur-guildes.html">Guildes &amp; équipes</a>
+      <a href="formateur-pseudo.html">Formateur de pseudo</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 PseudoLab.fr — Tous droits réservés</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // Racines + terminaisons par race (>= 12 noms par combinaison race x genre)
+  var RACES = {
+    "elfe":      {roots:["Ael","Thal","Ely","Lor","Sil","Fael","Mir","Cael","Nim","Var","Ith","Gal","Syl","El"],
+                  m:["dir","ion","dan","nor"], f:["iel","wen","sha","lys"], fam:["dor","wyn","thas","mir"]},
+    "elfe-noir": {roots:["Drar","Zyl","Vex","Nyth","Kael","Shad","Rath","Mor","Umb","Vel","Xar","Illy","Nyx","Grim"],
+                  m:["ith","os","ak","ir"], f:["ys","a","ira","yn"], fam:["vel","nar","thir","zul"]},
+    "nain":      {roots:["Dur","Brom","Thor","Grim","Bal","Dain","Kaz","Rum","Bru","Nar","Ork","Hel","Skar","Thok"],
+                  m:["in","ir","ak","mund"], f:["na","ra","dis","hild"], fam:["rin","din","gard","mund"]},
+    "humain":    {roots:["Alex","Theo","Luc","Cam","Mar","Jor","Elis","Sar","Nath","Robin","Gwil","Ann","Ber","Clem"],
+                  m:["us","ard","ien","o"], f:["e","ette","ine","elle"], fam:["aux","ier","on","mont"]},
+    "orc":       {roots:["Gor","Mak","Ur","Zug","Nak","Grish","Tok","Bol","Krul","Thak","Ruk","Mog","Gnar","Draz"],
+                  m:["ug","gash","rok","nak"], f:["a","ga","sha","ra"], fam:["tusk","fang","maw","crush"]},
+    "gnome":     {roots:["Fiz","Bib","Nib","Pip","Tink","Wim","Gib","Zib","Mot","Sprig","Glim","Twix","Bram","Flop"],
+                  m:["bo","wick","bert","kin"], f:["a","ella","ie","la"], fam:["spark","cog","gizmo","spring"]},
+    "dragonide": {roots:["Vex","Thar","Kaely","Orath","Zyl","Ignis","Rax","Sorv","Bal","Morv","Pyra","Drak","Umbr","Fyr"],
+                  m:["thas","ion","ax","ir"], f:["a","ys","ira","iel"], fam:["drax","vorn","thyrs","gorn"]},
+    "halfelin":  {roots:["Pip","Milo","Sam","Ros","Ben","Tuck","Mar","Fern","Nel","Jori","Lila","Perr","Wick","Ada"],
+                  m:["by","bert","son","well"], f:["ie","a","lyn","etta"], fam:["foot","bagg","down","toe"]}
+  };
+
+  var CLASSES = {
+    guerrier:{m:"le Guerrier", f:"la Guerrière", n:"le Vaillant"},
+    mage:    {m:"le Mage",     f:"la Magicienne", n:"le Sage"},
+    voleur:  {m:"le Voleur",   f:"la Voleuse",   n:"l'Ombre"},
+    pretre:  {m:"le Prêtre",   f:"la Prêtresse", n:"le Dévot"},
+    rodeur:  {m:"le Rôdeur",   f:"la Rôdeuse",   n:"l'Éclaireur"},
+    barde:   {m:"le Barde",    f:"la Barde",     n:"le Ménestrel"},
+    paladin: {m:"le Paladin",  f:"la Paladine",  n:"le Croisé"}
+  };
+
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+  function givenName(race, genre){
+    var r = RACES[race];
+    var root = pick(r.roots);
+    var endings = (genre === "f") ? r.f : (genre === "m") ? r.m : r.m.concat(r.f);
+    return root + pick(endings);
+  }
+
+  function familyName(race){
+    var r = RACES[race];
+    return pick(r.roots) + pick(r.fam);
+  }
+
+  function generate(race, genre, classe, count){
+    var seen = {}, out = [], guard = 0;
+    var ep = CLASSES[classe];
+    var epithet = ep[genre] || ep.n;
+    while(out.length < count && guard < count * 100){
+      guard++;
+      var name = givenName(race, genre) + " " + familyName(race) + " — " + epithet;
+      if(seen[name]) continue;
+      seen[name] = 1;
+      out.push(name);
+    }
+    return out;
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var current = [];
+
+  function render(names){
+    if(!names.length){
+      $("placeholder").style.display = "block";
+      $("resultBody").style.display = "none";
+      return;
+    }
+    $("placeholder").style.display = "none";
+    $("resultBody").style.display = "block";
+    var html = "";
+    for(var i = 0; i < names.length; i++){
+      var n = names[i].replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      html += '<div class="name-card">' +
+                '<span class="name-value">' + n + '</span>' +
+                '<button class="btn mini copy" type="button" data-name="' + n + '">Copier</button>' +
+              '</div>';
+    }
+    $("list").innerHTML = html;
+    $("status").textContent = names.length + " noms générés.";
+  }
+
+  $("gen").addEventListener("click", function(){
+    current = generate($("race").value, $("genre").value, $("classe").value, parseInt($("nb").value, 10) || 6);
+    render(current);
+  });
+
+  function copyText(text, btn){
+    var done = function(){
+      var old = btn.textContent;
+      btn.textContent = "Copié ✓";
+      setTimeout(function(){ btn.textContent = old; }, 1500);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  }
+
+  $("list").addEventListener("click", function(e){
+    var t = e.target;
+    if(t.classList.contains("copy")){ copyText(t.getAttribute("data-name"), t); }
+  });
+
+  // Génération automatique au premier chargement
+  $("gen").click();
+})();
+</script>
+
+</body>
+</html>

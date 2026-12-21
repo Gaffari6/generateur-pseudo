@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur de Noms de Guildes &amp; Équipes E-sport</title>
+<meta name="description" content="Trouvez un nom de guilde ou d'équipe percutant : thèmes fantasy, médiéval, gaming, ninja, espace, horreur et sport, tons sérieux, drôle ou menaçant. Gratuit et sans inscription.">
+<link rel="canonical" href="https://gaffari6.github.io/generateur-pseudo/generateur-guildes.html">
+<meta property="og:title" content="Générateur de Guildes &amp; Équipes — PseudoLab.fr">
+<meta property="og:description" content="Des noms de guildes et d'équipes e-sport prêts à copier, par thème et par ton.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .results-list{display:flex;flex-direction:column;gap:10px;margin-top:16px;max-height:520px;overflow-y:auto}
+  .name-card{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fff;
+    display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+  .name-value{font-weight:700;font-size:1.03rem;color:var(--primary-dark);word-break:break-word}
+  .btn.mini{width:auto;padding:7px 14px;font-size:.85rem;border-radius:8px;flex-shrink:0}
+  .count-hint{font-size:.83rem;color:var(--muted);margin-top:8px;text-align:center}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:520px){.field-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🎮</span> PseudoLab.fr</a>
+    <nav class="main">
+      <a href="index.html">Générateur</a>
+      <a href="noms-jdr.html">Noms JDR</a>
+      <a href="generateur-guildes.html">Guildes &amp; équipes</a>
+      <a href="formateur-pseudo.html">Formateur de pseudo</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Guildes &amp; équipes</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Générateur de <em>Guildes &amp; Équipes</em></h1>
+    <p class="lead">Un nom de guilde, c'est une promesse : celle de la victoire, du ridicule ou de la terreur. Choisissez un thème et un ton — l'équipe se nomme toute seule.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- FORMULAIRE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre future guilde</h2>
+
+        <div class="field">
+          <label for="theme">1. Thème</label>
+          <select id="theme">
+            <option value="fantasy">Fantasy — dragons et donjons</option>
+            <option value="medieval">Médiéval — chevaliers et châteaux</option>
+            <option value="gaming">Gaming — e-sport et stream</option>
+            <option value="ninja">Ninja — clans et ruses</option>
+            <option value="espace">Espace — flottes et galaxies</option>
+            <option value="horreur">Horreur — sectes et cauchemars</option>
+            <option value="sport">Sport — clubs et supporters</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ton">2. Ton</label>
+            <select id="ton">
+              <option value="serieux">Sérieux — épique et digne</option>
+              <option value="drole">Drôle — décalé et mémorable</option>
+              <option value="menacant">Menaçant — flippant et redouté</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nb">3. Nombre</label>
+            <select id="nb">
+              <option value="5">5 noms</option>
+              <option value="8">8 noms</option>
+              <option value="10" selected>10 noms</option>
+              <option value="15">15 noms</option>
+              <option value="20">20 noms</option>
+            </select>
+            <p class="hint">10 propositions par défaut.</p>
+          </div>
+        </div>
+
+        <button class="btn" id="gen" type="button">⚔️ Générer les noms →</button>
+        <p class="count-hint" id="status">Prêt à générer.</p>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" id="result">
+          <p class="placeholder" id="placeholder">Vos noms de guilde s'afficheront ici 👇<br>Choisissez un thème et un ton, puis cliquez sur « Générer ».</p>
+          <div id="resultBody" style="display:none;text-align:left">
+            <div class="results-list" id="list"></div>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Un bon nom de guilde tient en 3 mots maximum et se prononce facilement en vocal.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Bien nommer sa guilde ou son équipe</h2>
+      <p>Le nom d'une guilde se joue en <strong>trois temps</strong> : un <strong>préfixe</strong> qui donne le statut (Ordre, Légion, Clan, Culte, Club…), un <strong>nom racine</strong> qui porte l'image (Faucons, Ombres, Titans, Cendres…) et un <strong>suffixe</strong> qui ancre le tout dans un lieu ou une idée (d'Argent, du Crépuscule, United, de l'Éclipse). Ce générateur combine ces trois briques selon le thème choisi, puis applique le ton : les suffixes drôles ajoutent une chute comique, le ton menaçant bascule sur un lexique de cendres, de chaînes et de néant.</p>
+      <p>Avant d'adopter un nom, vérifiez qu'il est <strong>disponible sur votre jeu</strong> (certains MMO limitent la création de guildes à un nom unique par serveur) et qu'il passe bien <strong>à l'oral</strong> : dans un raid, le nom doit se crier sans être écorché. Évitez les caractères spéciaux illisibles et les suites de chiffres — un nom lisible reste le meilleur recrutement qui soit.</p>
+      <div class="notice">
+        💡 <strong>Astuce :</strong> générez 10 propositions, éliminez celles qui sonnent comme un nom déjà connu, puis testez les 3 restantes auprès de vos coéquipiers avant de valider.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>PseudoLab.fr est un outil 100 % gratuit et indépendant pour créer des pseudos de jeu. Aucune donnée n'est enregistrée : tout se génère dans votre navigateur, vos pseudos ne quittent jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Générateur de pseudos</a>
+      <a href="noms-jdr.html">Noms de personnages JDR</a>
+      <a href="generateur-guildes.html">Guildes &amp; équipes</a>
+      <a href="formateur-pseudo.html">Formateur de pseudo</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 PseudoLab.fr — Tous droits réservés</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var THEMES = {
+    fantasy: {
+      prefix:["Ordre des","Guilde des","Alliance des","Fraternité des","Cercle de la","Maison des"],
+      root:["Faucons","Ombres","Dragons","Loups","Étoiles","Épées","Serments","Gardiens","Ronces","Couronnes","Lanternes","Comètes"],
+      suffix:["du Crépuscule","de la Lune Noire","d'Argent","des Vents","du Nord","de Feu","de Glace","des Profondeurs"]
+    },
+    medieval: {
+      prefix:["Ordre de la","Maison de","Chevalerie des","Gilde des","Bataillon des","Fraternité des"],
+      root:["Lions","Aigles","Vautours","Fers","Tours","Sceptres","Couronnes","Lances","Boucliers","Remparts","Falaises","Brumes"],
+      suffix:["d'Acier","de Roche","du Rempart","de Brume","du Faucon","des Halles","de la Table Ronde","du Bourg"]
+    },
+    gaming: {
+      prefix:["Clan des","Équipe des","Guild des","Collectif des","Crew des","Le Squad"],
+      root:["Noobs","Titans","Phantoms","Vipers","Wolves","Ravens","Comets","Shock","Blaze","Nova","Frost","Rogue"],
+      suffix:["Gaming","eSports","Squad","TV","GG","Pro","Nation","United"]
+    },
+    ninja: {
+      prefix:["Clan des","École de","Dojo des","Ligue des","Main des","Voie de"],
+      root:["Ombres","Kages","Kunai","Shurikens","Vipères","Fumées","Lames","Éclairs","Renards","Corbeaux","Silences","Étoiles"],
+      suffix:["de la Nuit","du Silence","du Vent","de l'Ombre","Sans Nom","de Jade","du Lotus","du Tonnerre"]
+    },
+    espace: {
+      prefix:["Flotte des","Alliance des","Escadre de la","Fédération des","Corps des","Confrérie des"],
+      root:["Galaxies","Nébuleuses","Comètes","Astronefs","Orbites","Pulsars","Systèmes","Étoiles","Sondes","Quasars","Astéroïdes","Frontières"],
+      suffix:["d'Andromède","de la Voie Lactée","Prime","du Vide","Hors-Orbite","3000","du Soleil Noir","de l'Éclipse"]
+    },
+    horreur: {
+      prefix:["Culte de la","Secte des","Confrérie des","Ligue des","Cercle de la","Maison des"],
+      root:["Spectres","Cauchemars","Ténèbres","Ossements","Crocs","Veilles","Murmures","Aiguilles","Cercueils","Vers","Ombres","Ricanements"],
+      suffix:["de l'Au-Delà","du Néant","sans Visage","de Minuit","des Morts","du Vide","de la Lune Rouge","des Os"]
+    },
+    sport: {
+      prefix:["Club des","Équipe des","Ligue des","Union des","Académie des","Sporting Club des"],
+      root:["Faucons","Tigres","Panthères","Vautours","Lions","Requins","Éclairs","Titans","Bisons","Cobras","Rapaces","Étincelles"],
+      suffix:["FC","SC","Athletic","Sporting","Racing","Olympique","de la Ville","du Sud"]
+    }
+  };
+
+  var TONS = {
+    serieux: {prefix:[], root:[], suffix:[]},
+    drole: {
+      prefix:["La Guilde des","Le Club des","L'Union des","Le Culte des"],
+      root:["Chaussettes Perdues","Lundis Gris","Pigeons Vengeurs","Cornichons","Cafés Froids","Slip Dorés","Cris de Chat","Poussière Sous le Tapis"],
+      suffix:["du Lundi Matin","de la Cantine","en Chaussettes","à la Pause-café","Qui Dort","du Vendredi"]
+    },
+    menacant: {
+      prefix:[],
+      root:["Cendres","Crânes","Vipères","Chaînes","Tonnerre","Sang","Faux","Ombres","Serments Sanglants","Os Brisés"],
+      suffix:["de la Dernière Nuit","du Néant","des Abysses","Sans Pitié","de l'Éclipse","du Crépuscule Noir"]
+    }
+  };
+
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+  function makeName(theme, ton){
+    var t = THEMES[theme], k = TONS[ton] || TONS.serieux;
+    var prefixes = t.prefix.concat(k.prefix);
+    var roots = t.root.concat(k.root);
+    var suffixes = t.suffix.concat(k.suffix);
+    var parts = [];
+    var usePrefix = (ton === "drole") ? true : Math.random() < 0.85;
+    var useSuffix = (ton === "drole") ? true : Math.random() < 0.75;
+    if(usePrefix){ parts.push(pick(prefixes)); }
+    parts.push(pick(roots));
+    if(useSuffix){ parts.push(pick(suffixes)); }
+    return parts.join(" ");
+  }
+
+  function generate(theme, ton, count){
+    var seen = {}, out = [], guard = 0;
+    while(out.length < count && guard < count * 200){
+      guard++;
+      var name = makeName(theme, ton);
+      if(seen[name]) continue;
+      seen[name] = 1;
+      out.push(name);
+    }
+    return out;
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var current = [];
+
+  function render(names){
+    if(!names.length){
+      $("placeholder").style.display = "block";
+      $("resultBody").style.display = "none";
+      return;
+    }
+    $("placeholder").style.display = "none";
+    $("resultBody").style.display = "block";
+    var html = "";
+    for(var i = 0; i < names.length; i++){
+      var n = names[i].replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      html += '<div class="name-card">' +
+                '<span class="name-value">' + n + '</span>' +
+                '<button class="btn mini copy" type="button" data-name="' + n + '">Copier</button>' +
+              '</div>';
+    }
+    $("list").innerHTML = html;
+    $("status").textContent = names.length + " noms générés.";
+  }
+
+  $("gen").addEventListener("click", function(){
+    current = generate($("theme").value, $("ton").value, parseInt($("nb").value, 10) || 10);
+    render(current);
+  });
+
+  function copyText(text, btn){
+    var done = function(){
+      var old = btn.textContent;
+      btn.textContent = "Copié ✓";
+      setTimeout(function(){ btn.textContent = old; }, 1500);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  }
+
+  $("list").addEventListener("click", function(e){
+    var t = e.target;
+    if(t.classList.contains("copy")){ copyText(t.getAttribute("data-name"), t); }
+  });
+
+  // Génération automatique au premier chargement
+  $("gen").click();
+})();
+</script>
+
+</body>
+</html>

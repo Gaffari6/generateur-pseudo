@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur de Pseudos de Jeu : Noms Uniques pour GTA, Minecraft, LoL &amp; Plus</title>
+<meta name="description" content="Générez des pseudos de jeu originaux en 1 seconde : styles gaming, fantasy, ninja, cyberpunk… thèmes GTA, Minecraft, Fortnite, LoL, Valorant. Gratuit, sans inscription, avec vérification de disponibilité.">
+<link rel="canonical" href="https://gaffari6.github.io/generateur-pseudo/">
+<meta property="og:title" content="Générateur de Pseudos de Jeu Gratuit — PseudoLab.fr">
+<meta property="og:description" content="Des centaines de milliers de combinaisons : créez un pseudo unique pour votre jeu, votre stream ou votre guilde.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Générateur de Pseudos de Jeu",
+  "url":"https://gaffari6.github.io/generateur-pseudo/",
+  "applicationCategory":"GameApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+<style>
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:520px){.field-row{grid-template-columns:1fr}}
+  .range-wrap{display:flex;align-items:center;gap:12px}
+  .range-wrap input[type=range]{flex:1;accent-color:#5e35b1;padding:0}
+  .range-val{font-weight:800;color:var(--primary-dark);min-width:34px;text-align:center;
+    background:var(--primary-light);border-radius:8px;padding:4px 8px}
+  .results-list{display:flex;flex-direction:column;gap:10px;margin-top:16px;max-height:520px;overflow-y:auto}
+  .pseudo-card{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fff;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+  .pseudo-name{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;
+    font-size:1.05rem;color:var(--primary-dark);word-break:break-all}
+  .pseudo-actions{display:flex;gap:8px;flex-shrink:0}
+  .btn.mini{width:auto;padding:7px 14px;font-size:.85rem;border-radius:8px}
+  .check-links{display:none;width:100%;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--border);margin-top:2px}
+  .check-links.open{display:flex}
+  .check-links a{font-size:.83rem;font-weight:600;background:var(--primary-light);
+    color:var(--primary-dark);padding:5px 10px;border-radius:8px}
+  .check-links a:hover{text-decoration:none;background:#ddd2f5}
+  .tools-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .count-hint{font-size:.83rem;color:var(--muted);margin-top:8px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🎮</span> PseudoLab.fr</a>
+    <nav class="main">
+      <a href="index.html">Générateur</a>
+      <a href="noms-jdr.html">Noms JDR</a>
+      <a href="generateur-guildes.html">Guildes &amp; équipes</a>
+      <a href="formateur-pseudo.html">Formateur de pseudo</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Générateur de <em>Pseudos de Jeu</em></h1>
+    <p class="lead">Un pseudo mémorable fait la moitié de votre réputation en ligne. Choisissez un style, un jeu et une longueur : l'outil crée des pseudos uniques, prêts à copier — et à vérifier sur Google, Discord et Steam.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- FORMULAIRE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre futur pseudo</h2>
+
+        <div class="field">
+          <label for="style">1. Style du pseudo</label>
+          <select id="style">
+            <option value="gaming">Gaming — classique e-sport</option>
+            <option value="fantasy">Fantasy — héroïque et épique</option>
+            <option value="mignon">Mignon — kawaii décalé</option>
+            <option value="sombre">Sombre — gothic et menaçant</option>
+            <option value="elegant">Élégant — raffiné et rare</option>
+            <option value="ninja">Ninja — discret et tranchant</option>
+            <option value="pirate">Pirate — maritime et swashbuckler</option>
+            <option value="robot">Robot — mécanique et froid</option>
+            <option value="kawaii">Kawaii — doux et japonais</option>
+            <option value="cyberpunk">Cyberpunk — néon et hacker</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="theme">2. Thème de jeu</label>
+          <select id="theme">
+            <option value="general">Générique — tous jeux</option>
+            <option value="gta">GTA — rue et casse</option>
+            <option value="minecraft">Minecraft — blocs et aventure</option>
+            <option value="fortnite">Fortnite — battle royale</option>
+            <option value="lol">League of Legends — MOBA</option>
+            <option value="valorant">Valorant — tactical FPS</option>
+            <option value="rpg">RPG — donjons et dragons</option>
+            <option value="fps">FPS — tir et combat</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="length">3. Longueur</label>
+            <select id="length">
+              <option value="short">Courte (2 syllabes)</option>
+              <option value="medium" selected>Moyenne (3 syllabes)</option>
+              <option value="long">Longue (4 syllabes)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="count">4. Nombre de pseudos</label>
+            <div class="range-wrap">
+              <input type="range" id="count" min="5" max="50" value="10">
+              <span class="range-val" id="countVal">10</span>
+            </div>
+            <p class="hint">De 5 à 50 pseudos à la fois.</p>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="prefix">Préfixe (optionnel)</label>
+            <input type="text" id="prefix" placeholder="Ex : xX, i_, Le" maxlength="12">
+          </div>
+          <div class="field">
+            <label for="suffix">Suffixe (optionnel)</label>
+            <input type="text" id="suffix" placeholder="Ex : _YT, 42, GG" maxlength="12">
+          </div>
+        </div>
+
+        <button class="btn" id="gen" type="button">🎲 Générer mes pseudos →</button>
+        <div class="tools-btns">
+          <button class="btn secondary" id="copyAll" type="button">📋 Tout copier</button>
+          <button class="btn secondary" id="clear" type="button">🗑 Effacer</button>
+        </div>
+        <p class="count-hint" id="status">Prêt à générer — chaque pseudo est unique dans une session.</p>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" id="result">
+          <p class="placeholder" id="placeholder">Vos pseudos s'afficheront ici 👇<br>Choisissez un style et un jeu, puis cliquez sur « Générer ».</p>
+          <div id="resultBody" style="display:none;text-align:left">
+            <div class="equivalences" id="meta"></div>
+            <div class="results-list" id="list"></div>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Astuce : « Vérifier » ouvre Google, Discord et Steam dans un nouvel onglet pour voir si le pseudo est déjà pris.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUS-OUTILS -->
+  <section class="block">
+    <h2>Autres outils gratuits du site</h2>
+    <div class="tools-cards">
+      <a class="tool-card" href="noms-jdr.html">
+        <div class="ico">🧝</div>
+        <h3>Noms de personnages JDR</h3>
+        <p>Prénoms et noms de famille par race, genre et classe : elfes, nains, orcs…</p>
+      </a>
+      <a class="tool-card" href="generateur-guildes.html">
+        <div class="ico">⚔️</div>
+        <h3>Guildes &amp; équipes</h3>
+        <p>Noms de guildes et d'équipes e-sport par thème et par ton.</p>
+      </a>
+      <a class="tool-card" href="formateur-pseudo.html">
+        <div class="ico">🛠️</div>
+        <h3>Formateur de pseudo</h3>
+        <p>Compteur de caractères, limites par plateforme et conversion en leet 1337.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTENU SEO -->
+  <section class="block">
+    <div class="card">
+      <h2>Comment bien choisir son pseudo de jeu ?</h2>
+      <p>Un pseudo, c'est votre <strong>visage numérique</strong> : il apparaît dans vos parties, votre chat, votre chaîne et vos profils. Avant de vous lancer, voici ce qu'il faut savoir pour créer un pseudo à la fois <strong>original, lisible et facile à retenir</strong>.</p>
+
+      <h3>1. Adaptez le style à votre jeu</h3>
+      <p>Un pseudo d'escrimeur fantasy comme <em>Thalendor</em> sonnera étrangement dans GTA, tandis que <em>xX_Sh4d0w_Xx</em> fera désuet dans un RPG. C'est pour cela que ce générateur croise un <strong>style</strong> (gaming, fantasy, ninja, cyberpunk, kawaii, robot, pirate, sombre, élégant, mignon) et un <strong>thème de jeu</strong> (GTA, Minecraft, Fortnite, League of Legends, Valorant, RPG, FPS ou générique). Chaque style possède ses propres syllabes, et chaque thème son propre lexique : les combinaisons restent cohérentes avec l'univers où vous jouerez.</p>
+
+      <h3>2. La longueur compte vraiment</h3>
+      <p>Les plateformes imposent des limites strictes : 16 caractères sur PSN, 15 sur Xbox, 25 sur Twitch. Un pseudo trop long sera tronqué, voire refusé. Réglez la longueur du générateur selon la plateforme visée : <strong>courte</strong> (2 syllabes) pour le maximum de lisibilité, <strong>moyenne</strong> (3 syllabes) pour l'équilibre, <strong>longue</strong> (4 syllabes) si vous voulez un nom plus narratif. Utilisez le <a href="formateur-pseudo.html">formateur de pseudo</a> pour vérifier la longueur exacte avant de créer votre compte.</p>
+
+      <h3>3. Préfixes, suffixes et disponibilité</h3>
+      <p>Les ajouts comme <code>xX</code>, <code>_YT</code> ou <code>42</code> permettent de personnaliser un nom déjà pris. Le générateur les applique automatiquement si vous les renseignez. Une fois votre coup de cœur trouvé, cliquez sur <strong>« Vérifier »</strong> : une recherche Google restreinte à Discord et une recherche sur Steam vous indiquent en une seconde si le pseudo est déjà utilisé. Mieux vaut vérifier <strong>avant</strong> de progresser pendant des semaines sur un compte.</p>
+
+      <h3>4. Un bon pseudo se souvient en trois secondes</h3>
+      <p>Les meilleurs pseudos combinent trois qualités : <strong>une sonorité agréable</strong> (les syllabes se répètent bien), <strong>une image mentale claire</strong> (un animal, une arme, un élément) et <strong>une orthographe évidente</strong> (pas de lettres impossibles à deviner à l'oral). Générez une dizaine de propositions, éliminez celles qui se confondent à l'oreille, puis testez le reste à voix haute avec un ami : s'il arrive à l'épeler du premier coup, c'est un bon signe.</p>
+
+      <div class="notice">
+        ⚠️ <strong>Astuce anti-registrement :</strong> la plupart des jeux ne permettent pas de changer de pseudo facilement (certains limitent à un changement par an). Vérifiez toujours la disponibilité sur toutes vos plateformes avant de valider, et gardez une version courte de votre pseudo en réserve.
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq-section">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Combien de combinaisons ce générateur propose-t-il ?</summary>
+      <p>Chaque style contient au moins 16 syllabes, chaque thème une vingtaine de mots, et chaque configuration (style × thème × longueur × casse) offre <strong>plusieurs centaines de milliers de combinaisons possibles</strong>. Les résultats sont dédoublonnés : aucune répétition dans une même génération.</p>
+    </details>
+    <details>
+      <summary>Quelle longueur de pseudo choisir ?</summary>
+      <p>Pour la majorité des jeux, <strong>8 à 12 caractères</strong> est l'idéal : mémorisable, lisible, et compatible avec les limites de PSN (16) et Xbox (15). Si vous visez Twitch (25) ou Discord (32), vous pouvez vous permettre un nom plus long.</p>
+    </details>
+    <details>
+      <summary>Que faire si mon pseudo est déjà pris ?</summary>
+      <p>Trois options : ajouter un <strong>préfixe ou un suffixe</strong> (champs du formulaire), changer de <strong>longueur</strong> ou de <strong>style</strong> pour obtenir une base différente, ou convertir votre pseudo avec le <a href="formateur-pseudo.html">formateur de pseudo</a> qui propose des variantes en leet 1337 et avec caractères spéciaux.</p>
+    </details>
+    <details>
+      <summary>Les pseudos générés sont-ils enregistrés quelque part ?</summary>
+      <p>Non. Tout s'exécute <strong>dans votre navigateur</strong>, sans serveur, sans cookie de suivi et sans compte. Fermez l'onglet : les pseudos disparaissent. Copiez ceux que vous aimez avant de partir.</p>
+    </details>
+    <details>
+      <summary>Puis-je utiliser ces pseudos pour une guilde ou une équipe ?</summary>
+      <p>Oui, mais le <a href="generateur-guildes.html">générateur de guildes &amp; équipes</a> est plus adapté : il travaille sur des préfixes (Ordre, Légion, Guilde…), des noms d'animaux et des suffixes par thème, avec trois tons (sérieux, drôle, menaçant).</p>
+    </details>
+    <details>
+      <summary>Le générateur est-il vraiment gratuit ?</summary>
+      <p>Complètement : sans inscription, sans limite d'utilisation et sans publicité intrusive. Vous pouvez régénérer autant de fois que vous le souhaitez.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>PseudoLab.fr est un outil 100 % gratuit et indépendant pour créer des pseudos de jeu. Aucune donnée n'est enregistrée : tout se génère dans votre navigateur, vos pseudos ne quittent jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Générateur de pseudos</a>
+      <a href="noms-jdr.html">Noms de personnages JDR</a>
+      <a href="generateur-guildes.html">Guildes &amp; équipes</a>
+      <a href="formateur-pseudo.html">Formateur de pseudo</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 PseudoLab.fr — Tous droits réservés</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- LEXIQUES ---------- */
+
+  // Syllabes propres à chaque style (>= 16 par style)
+  var STYLES = {
+    gaming:   {caps:["pascal","lower","upper"], syl:["frag","nub","pro","zz","shot","head","ace","clutch","rush","boost","combo","quest","level","boss","spawn","loot","ping","rank","mlg","crit"]},
+    fantasy:  {caps:["pascal","snake"],          syl:["ael","thor","wyn","dor","mir","elv","ar","fae","gal","ion","lor","ven","sil","umb","zor","krin","bel","ser"]},
+    mignon:   {caps:["lower","pascal","snake"],  syl:["pom","ki","mu","chi","lulu","mimi","puff","nana","toto","kira","popo","wawa","bubu","coco","momo","pipi","lili","gugu"]},
+    sombre:   {caps:["upper","pascal"],          syl:["nox","mal","grim","dusk","mor","vel","krat","zul","dra","hav","cend","sang","tomb","nec","fred","spectr","rav","corv"]},
+    elegant:  {caps:["pascal","lower"],          syl:["vel","lux","aure","ela","ser","or","mele","cleo","rev","dor","saph","iris","cere","mon","bell","clair","nob","él"]},
+    ninja:    {caps:["lower","snake","upper"],   syl:["shi","ka","za","ru","ki","to","no","mi","ya","ra","ken","sai","tora","kage","fuma","ryu","ben","hay","suz","ne"]},
+    pirate:   {caps:["pascal","upper"],          syl:["bar","grog","cors","flib","krak","yoh","arr","tre","buc","mar","sab","vent","ecu","crai","nav","per","dor","han"]},
+    robot:    {caps:["lower","snake","upper"],   syl:["bot","tron","mech","cyber","unit","core","gear","volt","omni","nano","synth","robo","axon","puls","driv","circ","hex","data"]},
+    kawaii:   {caps:["lower","pascal"],          syl:["kawa","moe","puri","nyan","fuwa","buri","gura","mimi","poyo","chibi","sora","yumi","pika","luna","mochi","taro","koko","hana"]},
+    cyberpunk:{caps:["snake","lower","upper","pascal"], syl:["neo","net","glitch","volt","hex","chrom","flux","zero","syn","vap","cyb","neon","hack","wire","drone","shiv","grid","plex"]}
+  };
+
+  // Lexiques par thème de jeu
+  var THEMES = {
+    general:  ["star","fire","ice","shadow","wolf","hawk","storm","blade","fury","swift","dark","light","blaze","frost","venom","ghost","titan","legend"],
+    gta:      ["vice","grove","los","santos","andreas","heist","ballas","vagos","fury","drive","drift","street","tune","gang","crime","palm","neon","riot"],
+    minecraft:["creeper","ender","nether","block","craft","diamond","redstone","biome","villager","obsidian","zombie","skeleton","pickaxe","mine","pixel","bedrock","torch","quartz"],
+    fortnite: ["victory","royale","storm","zone","glider","vault","tilted","slurp","boogie","bounce","sniper","crank","box","drift","pulse","squad","frenzy","remix"],
+    lol:      ["shadow","blade","rift","baron","dragon","ward","gank","penta","flash","ignite","frost","storm","arcane","ember","aegis","chrono","vayne","nomad"],
+    valorant: ["agent","spike","valor","radiant","flash","smoke","clutch","peek","entry","recoil","phoenix","jett","sage","cypher","ult","site","paint","shock"],
+    rpg:      ["dungeon","sword","mage","quest","legend","hero","realm","tavern","drake","rune","knight","oracle","wyrm","crypt","golem","prophecy","fate","elder"],
+    fps:      ["headshot","frag","scope","trigger","warfare","combat","siege","strike","bullet","trench","blitz","ammo","pistol","sniper","raid","tactical","alpha","bravo"]
+  };
+
+  var SYL_COUNT = {short:2, medium:3, long:4};
+
+  /* ---------- OUTILS ---------- */
+
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  function capitalize(w){ return w.charAt(0).toUpperCase() + w.slice(1); }
+
+  // Application de la casse sur une liste de morphèmes
+  function applyCaps(parts, mode){
+    if(mode === "snake"){ return parts.join("_").toLowerCase(); }
+    if(mode === "upper"){ return parts.join("").toUpperCase(); }
+    if(mode === "lower"){ return parts.join("").toLowerCase(); }
+    // pascal
+    return parts.map(capitalize).join("");
+  }
+
+  // Fabrique un pseudo pour une configuration donnée
+  function makeOne(styleKey, themeKey, lenKey, prefix, suffix){
+    var st = STYLES[styleKey];
+    var th = THEMES[themeKey];
+    var n = SYL_COUNT[lenKey] || 3;
+    var parts = [];
+    var i;
+    for(i = 0; i < n; i++){ parts.push(pick(st.syl)); }
+    // 45 % du temps : injection d'un mot du thème de jeu
+    if(Math.random() < 0.45){
+      parts.splice(Math.floor(Math.random()*(parts.length+1)), 0, pick(th));
+    }
+    // 25 % du temps : contraction de deux syllabes (plus de variété)
+    if(parts.length > 2 && Math.random() < 0.25){
+      var idx = Math.floor(Math.random()*(parts.length-1));
+      parts.splice(idx, 2, parts[idx] + parts[idx+1].slice(0,3));
+    }
+    var caps = pick(st.caps);
+    var base = applyCaps(parts, caps);
+    if(!base){ base = applyCaps(parts, "pascal"); }
+    return (prefix || "") + base + (suffix || "");
+  }
+
+  // Génère N pseudos uniques
+  function generate(styleKey, themeKey, lenKey, prefix, suffix, count){
+    var seen = {}, out = [], guard = 0;
+    var maxGuard = count * 200;
+    while(out.length < count && guard < maxGuard){
+      guard++;
+      var name = makeOne(styleKey, themeKey, lenKey, prefix, suffix);
+      if(name.length < 2 || name.length > 30) continue;      // bornes de sécurité
+      if(/[^A-Za-z0-9_\-\.]/.test(name)) continue;           // caractères imprimables seulement
+      if(seen[name]) continue;
+      seen[name] = 1;
+      out.push(name);
+    }
+    // Filet de sécurité : si le filtre est trop strict, on relâche les bornes
+    guard = 0;
+    while(out.length < count && guard < maxGuard){
+      guard++;
+      var fallback = (prefix || "") + applyCaps([pick(STYLES[styleKey].syl), pick(THEMES[themeKey])], pick(STYLES[styleKey].caps)) + (suffix || "");
+      if(!seen[fallback]){ seen[fallback] = 1; out.push(fallback); }
+    }
+    return out;
+  }
+
+  /* ---------- DOM ---------- */
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  $("count").addEventListener("input", function(){ $("countVal").textContent = this.value; });
+
+  var current = [];
+
+  function checkLinks(name){
+    var g  = "https://www.google.com/search?q=" + encodeURIComponent(name);
+    var d  = "https://www.google.com/search?q=" + encodeURIComponent("site:discord.com " + name);
+    var s  = "https://steamcommunity.com/search/users/#text=" + encodeURIComponent(name);
+    return '<div class="check-links" id="chk-' + name.replace(/[^A-Za-z0-9]/g,"") + '">' +
+             '<a href="' + g + '" target="_blank" rel="noopener noreferrer">🔎 Google</a>' +
+             '<a href="' + d + '" target="_blank" rel="noopener noreferrer">💬 Discord</a>' +
+             '<a href="' + s + '" target="_blank" rel="noopener noreferrer">🎮 Steam</a>' +
+           '</div>';
+  }
+
+  function render(names, styleKey, themeKey){
+    var list = $("list");
+    if(!names.length){
+      $("placeholder").style.display = "block";
+      $("resultBody").style.display = "none";
+      return;
+    }
+    $("placeholder").style.display = "none";
+    $("resultBody").style.display = "block";
+
+    $("meta").innerHTML =
+      '<div class="eq">Pseudos<b>' + names.length + '</b></div>' +
+      '<div class="eq">Style<b>' + styleKey + '</b></div>' +
+      '<div class="eq">Jeu<b>' + themeKey + '</b></div>' +
+      '<div class="eq">Uniques<b>100 %</b></div>';
+
+    var html = "";
+    for(var i = 0; i < names.length; i++){
+      var n = names[i];
+      var safe = n.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      html += '<div class="pseudo-card">' +
+                '<span class="pseudo-name">' + safe + '</span>' +
+                '<span class="pseudo-actions">' +
+                  '<button class="btn mini copy" type="button" data-name="' + safe + '">Copier</button>' +
+                  '<button class="btn secondary mini verify" type="button">Vérifier</button>' +
+                '</span>' +
+                checkLinks(safe) +
+              '</div>';
+    }
+    list.innerHTML = html;
+    $("status").textContent = names.length + " pseudos générés — uniques et prêts à l'emploi.";
+  }
+
+  function generateNow(){
+    var styleKey = $("style").value;
+    var themeKey = $("theme").value;
+    var lenKey   = $("length").value;
+    var prefix   = $("prefix").value;
+    var suffix   = $("suffix").value;
+    var count    = parseInt($("count").value, 10) || 10;
+    current = generate(styleKey, themeKey, lenKey, prefix, suffix, count);
+    render(current, styleKey, themeKey);
+  }
+
+  $("gen").addEventListener("click", generateNow);
+
+  $("clear").addEventListener("click", function(){
+    current = [];
+    $("placeholder").style.display = "block";
+    $("resultBody").style.display = "none";
+    $("status").textContent = "Prêt à générer — chaque pseudo est unique dans une session.";
+  });
+
+  $("copyAll").addEventListener("click", function(){
+    if(!current.length){ alert("Générez d'abord des pseudos."); return; }
+    copyText(current.join("\n"), this, "Tout copier ✓");
+  });
+
+  function copyText(text, btn, label){
+    var done = function(){
+      var old = btn.textContent;
+      btn.textContent = label || "Copié ✓";
+      setTimeout(function(){ btn.textContent = old; }, 1500);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  // Délégation : Copier / Vérifier
+  $("list").addEventListener("click", function(e){
+    var t = e.target;
+    if(t.classList.contains("copy")){
+      copyText(t.getAttribute("data-name"), t, "Copié ✓");
+    } else if(t.classList.contains("verify")){
+      var card = t.closest(".pseudo-card");
+      var links = card.querySelector(".check-links");
+      if(links){ links.classList.toggle("open"); }
+    }
+  });
+
+  // Génération automatique au premier chargement
+  generateNow();
+})();
+</script>
+
+</body>
+</html>

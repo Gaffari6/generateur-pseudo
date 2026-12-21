@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formateur de Pseudo : Compteur, Limites par Plateforme et Conversion Leet</title>
+<meta name="description" content="Vérifiez la longueur de votre pseudo (Twitch, Discord, Steam, PSN, Xbox) et transformez-le : leet 1337, caractères spéciaux, variantes aléatoires. Gratuit et sans inscription.">
+<link rel="canonical" href="https://gaffari6.github.io/generateur-pseudo/formateur-pseudo.html">
+<meta property="og:title" content="Formateur de Pseudo : longueur, limites et leet 1337 — PseudoLab.fr">
+<meta property="og:description" content="Comptez les caractères de votre pseudo, vérifiez les limites des plateformes et créez des variantes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .gauge{margin-top:14px}
+  .gauge-bar{height:14px;background:var(--primary-light);border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+  .gauge-fill{height:100%;width:0;background:var(--primary);transition:width .2s,background .2s}
+  .gauge-legend{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px}
+  .gauge-legend b{color:var(--primary-dark)}
+  .verdict{font-weight:700;font-size:.95rem;margin-top:10px}
+  .verdict.ok{color:var(--success)}
+  .verdict.warn{color:#c77700}
+  .verdict.bad{color:#c62828}
+  .variants{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .variant-card{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fff;
+    display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+  .variant-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+    color:var(--muted);width:100%;margin-bottom:-2px}
+  .variant-value{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;
+    font-size:1.05rem;color:var(--primary-dark);word-break:break-all}
+  .btn.mini{width:auto;padding:7px 14px;font-size:.85rem;border-radius:8px;flex-shrink:0}
+  .count-hint{font-size:.83rem;color:var(--muted);margin-top:8px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🎮</span> PseudoLab.fr</a>
+    <nav class="main">
+      <a href="index.html">Générateur</a>
+      <a href="noms-jdr.html">Noms JDR</a>
+      <a href="generateur-guildes.html">Guildes &amp; équipes</a>
+      <a href="formateur-pseudo.html">Formateur de pseudo</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Formateur de pseudo</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Formateur de <em>Pseudo</em></h1>
+    <p class="lead">Comptez les caractères, vérifiez les limites de chaque plateforme et transformez votre pseudo : conversion leet 1337, caractères spéciaux, variantes aléatoires.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- FORMULAIRE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre pseudo</h2>
+
+        <div class="field">
+          <label for="pseudo">Saisissez votre pseudo</label>
+          <input type="text" id="pseudo" placeholder="Ex : ShadowAce, xX_Nyx_Xx…" maxlength="40" autocomplete="off">
+          <p class="hint">Longueur conseillée : <strong>2 à 16 caractères</strong> — compatible avec la majorité des jeux et réseaux.</p>
+        </div>
+
+        <div class="gauge">
+          <div class="gauge-bar"><div class="gauge-fill" id="gaugeFill"></div></div>
+          <div class="gauge-legend">
+            <span>Longueur actuelle : <b id="lenNow">0</b> caractères</span>
+            <span>Max conseillé : <b>16</b></span>
+          </div>
+          <p class="verdict" id="verdict">Saisissez un pseudo pour l'analyser.</p>
+        </div>
+
+        <div class="tools-btns" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+          <button class="btn secondary" id="randomize" type="button">🎲 Variante aléatoire</button>
+          <button class="btn secondary" id="reset" type="button">↺ Effacer</button>
+        </div>
+        <p class="count-hint" id="status">Les variantes se mettent à jour en temps réel.</p>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:14px;color:var(--primary-dark)">Variantes générées</h2>
+        <div class="variants" id="variants">
+          <p class="placeholder">Vos variantes s'afficheront ici 👇<br>Saisissez un pseudo à gauche.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIMITES PAR PLATEFORME -->
+  <section class="block">
+    <h2>Limites de caractères par plateforme</h2>
+    <p>Chaque plateforme impose sa propre limite : un pseudo validé sur Discord peut être refusé sur PSN. Voici le rappel des limites connues, avec le verdict calculé en direct selon la longueur de votre pseudo.</p>
+    <div class="card" style="margin-top:16px">
+      <table>
+        <thead>
+          <tr><th>Plateforme</th><th>Limite max</th><th>Conseillé</th><th>Votre pseudo</th></tr>
+        </thead>
+        <tbody id="limits">
+          <tr data-limit="25"><td>Twitch</td><td>25</td><td>8 – 20</td><td class="verdict-cell">—</td></tr>
+          <tr data-limit="32"><td>Discord</td><td>32</td><td>6 – 20</td><td class="verdict-cell">—</td></tr>
+          <tr data-limit="32"><td>Steam</td><td>32</td><td>6 – 20</td><td class="verdict-cell">—</td></tr>
+          <tr data-limit="16"><td>PSN (PlayStation)</td><td>16</td><td>6 – 14</td><td class="verdict-cell">—</td></tr>
+          <tr data-limit="15"><td>Xbox</td><td>15</td><td>6 – 13</td><td class="verdict-cell">—</td></tr>
+          <tr data-limit="16"><td>Riot (LoL / Valorant)</td><td>16</td><td>6 – 14</td><td class="verdict-cell">—</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:12px">⚠️ Ces limites sont indicatives et évoluent avec le temps : vérifiez toujours sur la page officielle de la plateforme avant de créer votre compte.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="card">
+      <h2>Qu'est-ce que la conversion leet 1337 ?</h2>
+      <p>Le <strong>leet</strong> (ou « 1337 ») est un alphabet de substitution né dans les années 80 sur les forums et IRC : chaque lettre ressemble à un chiffre ou un symbole. Ici, la table appliquée est <strong>a→4, e→3, i→1, o→0, s→5, t→7, l→1, b→8, g→9, z→2</strong>, les chiffres déjà présents étant conservés. Exemple : <code>ShadowAce</code> devient <code>Sh4d0w4c3</code>.</p>
+      <p>Cette variante est utile quand votre pseudo est déjà pris : elle conserve la prononciation tout en changeant l'orthographe. La variante « caractères spéciaux » insère au hasard des signes comme <code>_</code>, <code>-</code>, <code>.</code> ou les fameux <code>xX</code>, et la « variante aléatoire » mélange majuscules et minuscules pour un rendu décalé. Copiez celle qui vous plaît, puis vérifiez sa disponibilité depuis le <a href="index.html">générateur de pseudos</a>.</p>
+      <div class="notice">
+        💡 <strong>Astuce :</strong> gardez toujours une version « propre » de votre pseudo (sans symboles) pour les plateformes qui refusent les caractères spéciaux — c'est le cas de la plupart des identifiants de connexion.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>PseudoLab.fr est un outil 100 % gratuit et indépendant pour créer des pseudos de jeu. Aucune donnée n'est enregistrée : tout se génère dans votre navigateur, vos pseudos ne quittent jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Générateur de pseudos</a>
+      <a href="noms-jdr.html">Noms de personnages JDR</a>
+      <a href="generateur-guildes.html">Guildes &amp; équipes</a>
+      <a href="formateur-pseudo.html">Formateur de pseudo</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 PseudoLab.fr — Tous droits réservés</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  var LEET = {a:"4", e:"3", i:"1", o:"0", s:"5", t:"7", l:"1", b:"8", g:"9", z:"2"};
+  var SPECIALS = ["_", "-", ".", "xX", "_", "-", "xX", "."];
+  var MAX_CONSEILLE = 16;
+
+  // Conversion leet 1337 (chiffres conservés, accents retirés)
+  function toLeet(str){
+    var out = "";
+    var lower = str.toLowerCase();
+    for(var i = 0; i < lower.length; i++){
+      var c = lower.charAt(i);
+      if(LEET[c]){ out += LEET[c]; }
+      else if(c >= "0" && c <= "9"){ out += c; }
+      else { out += c; }
+    }
+    return out;
+  }
+
+  // Insertion aléatoire de caractères spéciaux ( _ - . xX )
+  function addSpecials(str){
+    if(str.length < 2){ return str; }
+    var chars = str.split("");
+    var insertions = 1 + Math.floor(Math.random() * 3);
+    for(var i = 0; i < insertions; i++){
+      var pos = 1 + Math.floor(Math.random() * (chars.length - 1));
+      var sp = SPECIALS[Math.floor(Math.random() * SPECIALS.length)];
+      chars.splice(pos, 0, sp);
+    }
+    return chars.join("");
+  }
+
+  // Variante aléatoire : casse au hasard + décoration xX optionnelle
+  function randomVariant(str){
+    var out = "";
+    for(var i = 0; i < str.length; i++){
+      var c = str.charAt(i);
+      out += (Math.random() < 0.5) ? c.toUpperCase() : c.toLowerCase();
+    }
+    if(Math.random() < 0.5){ out = "xX" + out; }
+    if(Math.random() < 0.5){ out = out + "Xx"; }
+    if(Math.random() < 0.35){ out = addSpecials(out); }
+    return out;
+  }
+
+  function esc(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function copyText(text, btn){
+    var done = function(){
+      var old = btn.textContent;
+      btn.textContent = "Copié ✓";
+      setTimeout(function(){ btn.textContent = old; }, 1500);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  }
+
+  var lastRandom = "";
+
+  function update(){
+    var raw = $("pseudo").value.trim();
+    var len = raw.length;
+
+    // Jauge
+    $("lenNow").textContent = len;
+    var pct = Math.min(100, Math.round((len / MAX_CONSEILLE) * 100));
+    var fill = $("gaugeFill");
+    fill.style.width = pct + "%";
+
+    var verdict = $("verdict");
+    if(len === 0){
+      fill.style.background = "#5e35b1";
+      verdict.className = "verdict";
+      verdict.textContent = "Saisissez un pseudo pour l'analyser.";
+    } else if(len < 2){
+      fill.style.background = "#c62828";
+      verdict.className = "verdict bad";
+      verdict.textContent = "❌ Trop court : comptez au moins 2 caractères.";
+    } else if(len <= MAX_CONSEILLE){
+      fill.style.background = "#0b8a4b";
+      verdict.className = "verdict ok";
+      verdict.textContent = "✅ Longueur idéale (" + len + " / " + MAX_CONSEILLE + ") : compatible avec la plupart des plateformes.";
+    } else if(len <= 25){
+      fill.style.background = "#c77700";
+      verdict.className = "verdict warn";
+      verdict.textContent = "⚠️ " + len + " caractères : trop long pour PSN (16) et Xbox (15), mais accepté sur Twitch, Discord et Steam.";
+    } else {
+      fill.style.background = "#c62828";
+      verdict.className = "verdict bad";
+      verdict.textContent = "❌ " + len + " caractères : dépasse les limites de Twitch (25) et de Discord/Steam (32).";
+    }
+
+    // Table des plateformes
+    var rows = document.querySelectorAll("#limits tr");
+    for(var i = 0; i < rows.length; i++){
+      var limit = parseInt(rows[i].getAttribute("data-limit"), 10);
+      var cell = rows[i].querySelector(".verdict-cell");
+      if(len === 0){ cell.textContent = "—"; cell.style.color = ""; }
+      else if(len <= limit){ cell.textContent = "✅ " + len + "/" + limit; cell.style.color = "#0b8a4b"; }
+      else { cell.textContent = "❌ " + len + "/" + limit; cell.style.color = "#c62828"; }
+    }
+
+    // Variantes
+    var box = $("variants");
+    if(len === 0){
+      box.innerHTML = '<p class="placeholder">Vos variantes s\'afficheront ici 👇<br>Saisissez un pseudo à gauche.</p>';
+      lastRandom = "";
+      return;
+    }
+
+    var variants = [
+      {label:"Original",        value:raw},
+      {label:"Leet 1337",       value:toLeet(raw)},
+      {label:"Caractères spéciaux", value:addSpecials(raw)},
+      {label:"Variante aléatoire",  value:lastRandom || randomVariant(raw)}
+    ];
+
+    var html = "";
+    for(var v = 0; v < variants.length; v++){
+      var val = esc(variants[v].value);
+      html += '<div class="variant-card">' +
+                '<span class="variant-label">' + variants[v].label + '</span>' +
+                '<span class="variant-value">' + val + '</span>' +
+                '<button class="btn mini copy" type="button" data-name="' + val + '">Copier</button>' +
+              '</div>';
+    }
+    box.innerHTML = html;
+    $("status").textContent = "4 variantes prêtes à copier.";
+  }
+
+  $("pseudo").addEventListener("input", function(){
+    lastRandom = "";   // nouvelle saisie => nouvelle variante aléatoire à la prochaine frappe
+    update();
+  });
+
+  $("randomize").addEventListener("click", function(){
+    var raw = $("pseudo").value.trim();
+    if(!raw){ alert("Saisissez d'abord un pseudo."); return; }
+    lastRandom = randomVariant(raw);
+    update();
+  });
+
+  $("reset").addEventListener("click", function(){
+    $("pseudo").value = "";
+    lastRandom = "";
+    update();
+  });
+
+  $("variants").addEventListener("click", function(e){
+    var t = e.target;
+    if(t.classList.contains("copy")){ copyText(t.getAttribute("data-name"), t); }
+  });
+
+  update();
+})();
+</script>
+
+</body>
+</html>
