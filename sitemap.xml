@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gaffari6.github.io/generateur-pseudo/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://gaffari6.github.io/generateur-pseudo/noms-jdr.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gaffari6.github.io/generateur-pseudo/generateur-guildes.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gaffari6.github.io/generateur-pseudo/formateur-pseudo.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gaffari6.github.io/generateur-pseudo/faq.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://gaffari6.github.io/generateur-pseudo/contact.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://generateur-pseudo.pages.dev/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://generateur-pseudo.pages.dev/noms-jdr.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://generateur-pseudo.pages.dev/generateur-guildes.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://generateur-pseudo.pages.dev/formateur-pseudo.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://generateur-pseudo.pages.dev/faq.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://generateur-pseudo.pages.dev/contact.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
